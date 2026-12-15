@@ -10,7 +10,7 @@ on:
 
 jobs:
   build:
-    name: Build Android APK
+    name: Build Note 3 Android APK
     runs-on: ubuntu-24.04
 
     steps:
@@ -28,8 +28,10 @@ jobs:
         with:
           gradle-version: '8.7'
 
-      - name: Set up Android SDK
-        uses: android-actions/setup-android@v3
+      - name: Verify Android SDK
+        run: |
+          echo "ANDROID_HOME=$ANDROID_HOME"
+          ls "$ANDROID_HOME/platforms"
 
       - name: Build Debug APK
         run: gradle :app:assembleDebug
