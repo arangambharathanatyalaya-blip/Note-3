@@ -10,7 +10,6 @@ on:
 
 jobs:
   build:
-    name: Build Release APK
     runs-on: ubuntu-24.04
 
     steps:
@@ -23,18 +22,22 @@ jobs:
           distribution: temurin
           java-version: '17'
 
-      - name: Set up Gradle 8.7
+      - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.7'
 
-      - name: Build Release APK
+      - name: Build Signed Release APK
         run: gradle :app:assembleRelease
 
-      - name: Upload Release APK
+      - name: Find APK
+        run: |
+          find app/build/outputs/apk -type f -name "*.apk"
+
+      - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
           name: Note-3-Android-Release
-          path: app/build/outputs/apk/release/app-release-unsigned.apk
+          path: app/build/outputs/apk/release/*.apk
           if-no-files-found: error
           retention-days: 14
