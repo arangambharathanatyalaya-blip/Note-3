@@ -1,5 +1,5 @@
 
-name: Build Note 3 Android APK
+name: Build Note 3 Android Release APK
 
 on:
   workflow_dispatch:
@@ -10,11 +10,11 @@ on:
 
 jobs:
   build:
-    name: Build Note 3 Android APK
+    name: Build Release APK
     runs-on: ubuntu-24.04
 
     steps:
-      - name: Checkout source code
+      - name: Checkout source
         uses: actions/checkout@v4
 
       - name: Set up JDK 17
@@ -28,18 +28,13 @@ jobs:
         with:
           gradle-version: '8.7'
 
-      - name: Verify Android SDK
-        run: |
-          echo "ANDROID_HOME=$ANDROID_HOME"
-          ls "$ANDROID_HOME/platforms"
+      - name: Build Release APK
+        run: gradle :app:assembleRelease
 
-      - name: Build Debug APK
-        run: gradle :app:assembleDebug
-
-      - name: Upload APK
+      - name: Upload Release APK
         uses: actions/upload-artifact@v4
         with:
-          name: Note-3-Android-APK
-          path: app/build/outputs/apk/debug/app-debug.apk
+          name: Note-3-Android-Release
+          path: app/build/outputs/apk/release/app-release-unsigned.apk
           if-no-files-found: error
           retention-days: 14
